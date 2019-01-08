@@ -19,3 +19,14 @@ Here's the breakdown of what each of them are:
 3. The `ScreenState` - describe the state of the UI, the things that you want to retain during a screen rotation
 4. The `ViewAction` - transient actions in the screen, doesn't need to survive screen rotation, for example: if you need to show a toast message for reporting an error, it should be this, and not 3.
 
+##### RxJava
+Asides from being good at manipulating threads, RxJava is very good at redirecting the streams of events. So I've decided to use in in almost every app I made. As an example, 4 different events such as: initial launch, retrying after connection failure, loading more, changing subreddit, all of them leads to the same things -- **getting more posts**, RxJava can help to merge all this flow into 1: [example code](https://github.com/worker8/Pixels/blob/b34b0a5fdf6e5e63f9298ccea51f08afaef792ca/app/src/main/java/beepbeep/pixelsforreddit/home/HomeViewModel.kt#L47)
+
+
+
+A few tips for those unfamiliar with RxJava:
+- use `doOnNext` instead of `map` when you don't need to mutate the data
+- remember to `dispose()` when you don't need it anymore, otherwise use `clear()`
+- avoid the use of `subjects` whenever possible (I think I can reduce a few of them...)
+  - use RxBinding instead of subject for making views into Rx
+- for expected errors, don't throw error but instead show correct retry UI accordingly since it will terminate the Rx stream.
