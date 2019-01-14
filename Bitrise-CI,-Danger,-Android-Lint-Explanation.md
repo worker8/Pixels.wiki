@@ -35,6 +35,8 @@ This is because Danger doesn't know which Pull Request to send those warnings to
 
 This can happened when you set the `Trigger` in Bitrise using `PUSH`. That means, if you make a `PUSH` a branch to Github, but that branch doesn't belong to any PR. This triggers a build in Bitrise, but `BITRISE_PULL_REQUEST` is not set.
 
+### Debugging Tips
+Run `$bundle exec danger dry_run` on your local to simulate how `danger` works on CI. By doing this, you don't have to keep pushing to debug Danger and Lint
 
 ### Todo
 - [ ] Cache can be enabled so that Ruby Gem doesn't need to be downloaded every time: https://devcenter.bitrise.io/caching/caching-ruby-gems/
